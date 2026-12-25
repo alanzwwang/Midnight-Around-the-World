@@ -1,6 +1,6 @@
 # Midnight Around the World
 
-**Version:** V.1.0.0
+**Version:** V.18.0.0
 
 A New Year's Eve shooter. Smoke has swallowed the world's fireworks, and it is up to you to bring them back. Defend all 197 capitals, one midnight at a time.
 
