@@ -1,14 +1,17 @@
 # Midnight Around the World
 
-**Version:** V.18.7.3
+**Version:** V.18.7.4
 
 <!-- WHATS-NEW:README:START -->
-## 🆕 What's New in V.18.7.3
+## 🆕 What's New in V.18.7.4
 
-- Easier until capital 50: monsters no longer get many times tougher when you play well
-- The gentle start now lasts until capital 50 instead of capital 30
-- From capital 50 on, it gets properly hard
-- NEW!!! This What's New pop-up: every update now tells you what changed
+- Gentle until capital 25
+- From capital 25 to 50 it slowly gets harder, but never super hard just because you play well
+- After capital 50 the real challenge starts: the better you play, the tougher the monsters
+
+### Earlier updates
+
+- **V.18.7.3:** Easier before capital 50, What's New pop-up added
 
 _When you open it, a What's New pop-up shows this once per version. Add `?whatsnew` to the address to see it again._
 <!-- WHATS-NEW:README:END -->

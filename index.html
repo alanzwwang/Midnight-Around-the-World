@@ -308,8 +308,8 @@ const plan=k=>{const r=seeded(4201+k*97),open=JOIN.filter(j=>j[1]<=k).map(j=>j[0
   if(!m.some(x=>['puff','bat','split','jelly','kite'].includes(baseOf(x))))m.push(r()<.5?'puff':'jelly');const tk=Object.keys(TWISTS);return{m,b:bossOf(k),tw:k>=12&&r()<.62?tk[Math.floor(r()*tk.length)]:'',fresh:fresh_}};
 /* The first four capitals are a warm-up. After that the climb never stops. */
 const cityDiff=k=>k>196?cityDiff(196)+.3+.002*(k-196):(k<4?[0,.03,.05,.07][k]:.08+1.5*(1-Math.exp(-(k-4)/60))+k*.0011);
-/* The first fifty capitals start gently and get harder bit by bit. */
-const ease=()=>G.n<4?[1,.94,.9,.86][G.n]:Math.max(0,.86*(1-(G.n-3)/46)),help=()=>Math.pow(.86,Math.min(9,G.fails)),waves=()=>10;
+/* Gentle until capital 25, then harder bit by bit until capital 50. */
+const ease=()=>G.n<4?[1,.94,.9,.86][G.n]:G.n<25?.86-.01*(G.n-3):Math.max(0,.65*(1-(G.n-24)/25)),help=()=>Math.pow(.86,Math.min(9,G.fails)),waves=()=>10;
 const POW=[['rapid','Rapid fire','Fire 25% faster.','🔥'],['twin','Twin shot','Fire one more rocket at once.','🎇'],['big','Big powder','Blasts are bigger, then hit harder too.','🎆'],['power','Strong powder','25% more damage.','💪'],['frost','Deep freeze','Ice lasts longer, spreads wider and shatters harder.','❄️'],['fork','Forked zap','Zap jumps to three more monsters.','⚡'],['turret','Rooftop helper','A helper cannon fires on its own. It breaks after 3 hits. Extra ones wait in reserve.','🗼'],['hdmg','Helper powder','Helpers deal 40% more damage.','🎯'],['hrate','Helper hands','Helpers fire 25% faster.','⏱️'],['harm','Helper armor','Helpers survive one more hit.','🪖'],['repair','Repair crew','Restore 40 city light and fix every helper now.','🔧'],['wall','Brighter city','20 more city light, for good.','🏙️'],['split','Splitter','Blasts split. Every level makes the splits split again!','✨'],['moon','Moonlight','The Midnight meter fills 50% faster.','🌙'],['crit','Lucky star','15% more chance of triple damage.','🍀'],['burn','Slow burn','Gold sets monsters on fire.','🧨'],['dome','Glass dome','Blocks one more hit on the city in every wave.','🛡️'],
 ['giant','Giant slayer','30% more damage to bosses.','👑'],['cold','Cold snap','25% more damage to frozen monsters.','🧊'],['drill','Shield drill','Shields break 60% faster.','🔩'],['final','Grand finale','40% more damage to monsters that are nearly beaten.','🏁'],['open','Opening act','30% more damage to monsters that are still fresh.','🎬'],['cresc','Crescendo','A long combo adds up to 20% more damage.','🎼'],
 ['echo','Echo','12% chance that a blast goes off a second time.','🔁'],['chain','Chain reaction','15% chance that a smashed monster explodes and hurts the others.','💥'],['rain','Rainbow shell','10% chance that a rocket bursts as gold, ice and zap at once.','🌈'],['seek','Homing rockets','Your rockets bend toward monsters.','🧲'],['bite','Frostbite','Frozen monsters lose health while they are frozen.','🥶'],
@@ -680,7 +680,7 @@ function mix(a,b){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16
 /* The game watches how each wave goes. Untouched waves make the next ones tougher, painful ones make them softer. */
 const INFK=110;
 /* Before capital 50 the monsters can only get a little tougher this way. From capital 50 on, there is no limit. */
-const adjTop=n=>n<6?1:n<49?1+.12*(n-5):1e12;
+const adjTop=n=>n<6?1:n<25?1+.04*(n-5):n<49?1.76+.05*(n-24):1e12;
 function adapt(kind,v){if(G.replay||endless('dmg'))return;const n=G.n,back=n>196;if(kind==='boss'){const mid=G.D.w<G.D.n,want=mid?6+10*clamp(n/90,0,1):14+50*clamp(n/100,0,1);S.adjB=clamp(S.adjB*Math.pow(clamp(want/Math.max(.25,v),.4,60),mid?.75:.9),.2,1e12);return}
   let f;if(kind==='fail')f=back?.8:n<30?.55:.7;else f=v<.02?1+(back?.6:.55)*clamp((n-2)/40,0,1):v<.12?1+.12*clamp((n-10)/40,0,1):v<.3?(n>99?1:.95):v<.5?.88:.75;if(kind==='wave'&&v<.3&&G.D.wt>G.D.len+45)f=Math.min(f,.8);
   if(n<15&&S.adj<1&&v<.02&&kind==='wave')f=1.04;S.adj=clamp(S.adj*f,.2,adjTop(n))}
@@ -1106,17 +1106,24 @@ scene=S.k;resize();go('title');requestAnimationFrame(frame);
   "name": "Midnight Around the World",
   "emoji": "🎆",
   "accent": "#ffcf6b",
-  "version": "V.18.7.3",
-  "previous": "V.18.7.2",
+  "version": "V.18.7.4",
+  "previous": "V.18.7.3",
   "date": "26 December 2026",
-  "lead": "The first 49 capitals just got friendlier!",
+  "lead": "A gentle trip to capital 25, and the real challenge after 50!",
   "changes": [
-    "Easier until capital 50: monsters no longer get many times tougher when you play well",
-    "The gentle start now lasts until capital 50 instead of capital 30",
-    "From capital 50 on, it gets properly hard",
-    "NEW!!! This What's New pop-up: every update now tells you what changed"
+    "Gentle until capital 25",
+    "From capital 25 to 50 it slowly gets harder, but never super hard just because you play well",
+    "After capital 50 the real challenge starts: the better you play, the tougher the monsters"
   ],
-  "earlier": [],
+  "earlier": [
+    {
+      "version": "V.18.7.3",
+      "items": [
+        "Easier before capital 50",
+        "What's New pop-up added"
+      ]
+    }
+  ],
   "fun": [
     "You can defend all 197 capitals in the world",
     "Freeze a monster, then hit it with gold to shatter it",
