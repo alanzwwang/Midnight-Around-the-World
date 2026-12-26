@@ -1,6 +1,17 @@
 # Midnight Around the World
 
-**Version:** V.18.7.2
+**Version:** V.18.7.3
+
+<!-- WHATS-NEW:README:START -->
+## 🆕 What's New in V.18.7.3
+
+- Easier until capital 50: monsters no longer get many times tougher when you play well
+- The gentle start now lasts until capital 50 instead of capital 30
+- From capital 50 on, it gets properly hard
+- NEW!!! This What's New pop-up: every update now tells you what changed
+
+_When you open it, a What's New pop-up shows this once per version. Add `?whatsnew` to the address to see it again._
+<!-- WHATS-NEW:README:END -->
 
 A New Year's Eve shooter. Smoke has swallowed the world's fireworks, and it is up to you to bring them back. Defend all 197 capitals, one midnight at a time.
 
